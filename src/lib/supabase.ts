@@ -14,11 +14,23 @@ if (!url || !key) {
   console.warn('[supabase] PUBLIC_SUPABASE_URL 또는 PUBLIC_SUPABASE_ANON_KEY 가 누락됨 — .env 확인')
 }
 
+// 빌드(SSR) 시점에는 Realtime이 필요 없음. Node 22+는 native WebSocket을
+// 제공하지만, 그 이전 환경이나 일부 CI에서 안전하게 동작하도록 폴리필.
+const isBrowser = typeof window !== 'undefined'
+if (!isBrowser && typeof (globalThis as any).WebSocket === 'undefined') {
+  // 빌드 타임에는 실제 Realtime 연결이 일어나지 않으므로 더미로 분.
+  ;(globalThis as any).WebSocket = class {
+    constructor() {}
+    close() {}
+    send() {}
+  } as any
+}
+
 export const supabase = createClient<Database>(url, key, {
   auth: {
-    persistSession: true,
-    autoRefreshToken: true,
-    detectSessionInUrl: true,
+    persistSession: isBrowser,
+    autoRefreshToken: isBrowser,
+    detectSessionInUrl: isBrowser,
   },
 })
 
