@@ -1,5 +1,4 @@
 ---
-import 'aos/dist/aos.css'
 import '../styles/global.css'
 import Nav from '../components/Nav.astro'
 import Hero from '../components/Hero.astro'
@@ -27,6 +26,9 @@ const [programs, notices, faqs] = await Promise.all([
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- AOS CSS (CDN) — Astro 번들에 의존하지 않고 확실하게 로드 -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
 </head>
 <body>
   <Nav />
@@ -37,15 +39,24 @@ const [programs, notices, faqs] = await Promise.all([
   <Faq faqs={faqs} />
   <Footer />
 
-  <!-- AOS 초기화 — Ferrari 시네마틱 리듬: once만, 시차 등장 -->
-  <script>
-    import AOS from 'aos'
-    AOS.init({
-      duration: 700,
-      easing: 'ease-out-cubic',
-      once: true,
-      offset: 80,
-      disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  <!-- AOS JS (CDN) + 인라인 초기화 — 모듈 번들 지연/트리쉐이킹 없이 확실 실행 -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" is:inline defer></script>
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof AOS === 'undefined') {
+        console.warn('[AOS] 라이브러리가 로드되지 않음 — CDN 확인 필요')
+        return
+      }
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      AOS.init({
+        duration: 700,
+        easing: 'ease-out-cubic',
+        once: true,
+        offset: 80,
+        disable: reduce,
+      })
+      // 콘솔 확인용 (배포 후 검증)
+      console.log('[AOS] 초기화 완료 — 추적 중인 요소 수:', document.querySelectorAll('[data-aos]').length)
     })
   </script>
 </body>
