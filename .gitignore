@@ -26,3 +26,6 @@ npm-debug.log*
 .cache/
 tmp/
 *.tmp
+
+# OpenCode 로컬 설정 (API 키 포함)
+opencode.json

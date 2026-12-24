@@ -5,29 +5,60 @@ dotenv.config()
 
 const url = process.env.SUPABASE_URL
 const serviceKey = process.env.SUPABASE_SERVICE_KEY
+const anonKey = process.env.SUPABASE_ANON_KEY
 
-if (!url || !serviceKey) {
-  console.error('[supabase] SUPABASE_URL 또는 SUPABASE_SERVICE_KEY 가 누놔됨 — .env 확인')
-  console.error('[supabase] URL:', url ? '설정됨' : '누락', '| SERVICE_KEY:', serviceKey ? '설정됨' : '누락')
+if (!url) {
+  console.error('[supabase] SUPABASE_URL 이 누락됨 — .env 확인')
   process.exit(1)
 }
 
-// service_role 키로 클라이언트 생성 — RLS 우회, 모든 테이블 접근 가능
-// 절대 브라우저에 노출하지 마세요.
-export const adminSupabase = createClient(url, serviceKey, {
+if (!serviceKey && !anonKey) {
+  console.error('[supabase] SUPABASE_SERVICE_KEY 또는 SUPABASE_ANON_KEY 가 필요함')
+  process.exit(1)
+}
+
+// service_role 키가 있으면 RLS 우회 가능 (모든 작업 수행)
+// 없으면 anon 키로 fallback — RLS 정책 적용 상태로 동작
+const effectiveKey = serviceKey || anonKey
+const usingServiceRole = !!serviceKey
+
+if (usingServiceRole) {
+  console.log('[supabase] service_role 키 사용 — RLS 우회 모드')
+} else {
+  console.log('[supabase] anon 키 사용 — RLS 적용 모드 (공개 API만 동작)')
+}
+
+// 메인 클라이언트 (service_role 있으면 RLS 우회, 없으면 anon)
+export const adminSupabase = createClient(url, effectiveKey, {
   auth: {
     persistSession: false,
     autoRefreshToken: false,
   },
 })
 
-// 읽기 전용 공개 클라이언트 (anon 권한 — RLS 적용)
-// 클릭 추적 등 공개 호출에 사용
-export const anonSupabase = createClient(url, process.env.SUPABASE_ANON_KEY ?? '', {
+// anon 전용 클라이언트 (공개 호출)
+export const anonSupabase = createClient(url, anonKey || effectiveKey, {
   auth: {
     persistSession: false,
     autoRefreshToken: false,
   },
 })
+
+// 사용자 JWT 토큰으로 임시 클라이언트 생성 (예매 등 인증 필요 작업)
+// RLS가 authenticated 정책을 통해 사용자 작업을 허용
+export function createUserClient(accessToken) {
+  return createClient(url, anonKey || effectiveKey, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+    },
+    global: {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+    },
+  })
+}
 
 export const SUPABASE_URL = url
+export const hasServiceRole = usingServiceRole
