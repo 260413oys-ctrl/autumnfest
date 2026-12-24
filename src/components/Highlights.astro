@@ -1,0 +1,115 @@
+---
+import type { Program } from '../lib/supabase'
+
+interface Props {
+  programs: Program[]
+}
+const { programs } = Astro.props
+
+const categories = [
+  { key: 'all', label: '전체' },
+  { key: 'performance', label: '공연' },
+  { key: 'food', label: '미식' },
+  { key: 'experience', label: '체험' },
+]
+---
+
+<section class="band highlights" id="highlights">
+  <div class="band-inner">
+    <div class="band-head">
+      <h2>축제 하이라이트</h2>
+      <p>이번 축제를 그리는 프로그램들. 카테고리별로 살펴보세요.</p>
+    </div>
+
+    <!-- 필터 필 -->
+    <div class="filter-bar" id="filter-bar">
+      {categories.map((c, i) => (
+        <button class={`filter-pill${i === 0 ? ' active' : ''}`} data-filter={c.key}>{c.label}</button>
+      ))}
+    </div>
+
+    <!-- 카드 그리드 (데이터 기반) -->
+    <div class="card-grid" id="card-grid">
+      {programs.map((p) => (
+        <article class="card" data-slug={p.slug} data-category={p.category}>
+          <div class="card-img">
+            {p.image_url && <img src={p.image_url} alt={p.title} loading="lazy" />}
+          </div>
+          <div class="card-body">
+            <span class="kicker">{p.kicker}</span>
+            <h3>{p.title}</h3>
+            <p>{p.description}</p>
+            <div class="card-foot">
+              <a href="#" class="read">자세히 보기</a>
+              <span class="click-count" data-slug={p.slug}>0회 클릭</span>
+            </div>
+          </div>
+        </article>
+      ))}
+      <div class="empty-state" id="empty-state" style="display:none">해당 카테고리의 프로그램이 없습니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 클라이언트에 데이터 전달 -->
+<script type="application/json" id="programs-data" set:html={JSON.stringify(programs.map(p => ({ slug: p.slug, category: p.category })))}></script>
+
+<script>
+import { recordProgramClick, getProgramClickStats } from '../lib/supabase'
+
+// ── 클릭수 초기 로드 ──
+function fmt(n: number) { return n.toLocaleString('ko-KR') + '회 클릭' }
+function setCount(slug: string, n: number) {
+  document.querySelectorAll<HTMLElement>('.click-count[data-slug="' + slug + '"]').forEach(el => {
+    el.textContent = fmt(n)
+  })
+}
+function bump(slug: string) {
+  document.querySelectorAll<HTMLElement>('.click-count[data-slug="' + slug + '"]').forEach(el => {
+    var m = el.textContent!.match(/\d[\d,]*/)
+    var cur = m ? parseInt(m[0].replace(/,/g, ''), 10) : 0
+    el.textContent = fmt(cur + 1)
+    el.classList.add('bumped')
+    setTimeout(() => el.classList.remove('bumped'), 600)
+  })
+}
+
+getProgramClickStats().then(stats => {
+  stats.forEach(row => { if (row.slug) setCount(row.slug, row.click_count || 0) })
+}).catch(err => console.warn('[clicks] 로드 실패:', err.message))
+
+// ── 카드 클릭 추적 ──
+document.querySelectorAll<HTMLElement>('.card[data-slug]').forEach(card => {
+  card.addEventListener('click', () => {
+    var slug = card.getAttribute('data-slug')
+    if (!slug) return
+    bump(slug)
+    recordProgramClick(slug).catch(err => console.warn('[click] 기록 실패:', err.message))
+  })
+})
+
+// ── 필터링 ──
+var pills = document.querySelectorAll<HTMLElement>('.filter-pill')
+var cards = document.querySelectorAll<HTMLElement>('.card[data-category]')
+var empty = document.getElementById('empty-state')
+
+pills.forEach(pill => {
+  pill.addEventListener('click', () => {
+    var filter = pill.getAttribute('data-filter')
+    pills.forEach(p => p.classList.remove('active'))
+    pill.classList.add('active')
+
+    var visible = 0
+    cards.forEach(card => {
+      var cat = card.getAttribute('data-category')
+      if (filter === 'all' || cat === filter) {
+        card.classList.remove('hidden')
+        visible++
+      } else {
+        card.classList.add('hidden')
+      }
+    })
+    if (empty) empty.style.display = visible === 0 ? 'block' : 'none'
+  })
+})
+</script>

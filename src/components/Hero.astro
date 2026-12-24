@@ -1,0 +1,187 @@
+---
+import { differenceInCalendarDays, differenceInHours, differenceInMinutes, differenceInSeconds } from 'date-fns'
+
+// 축제 개막 시각 (2026-10-10 19:00 KST)
+const TARGET = new Date('2026-10-10T19:00:00+09:00')
+const now = new Date()
+
+// 빌드 시점 초기값 (JS 미지원/첫 페인트 폴백)
+const dDays = Math.max(0, differenceInCalendarDays(TARGET, now))
+const dHours = Math.max(0, differenceInHours(TARGET, now) % 24)
+const dMins = Math.max(0, differenceInMinutes(TARGET, now) % 60)
+const dSecs = Math.max(0, differenceInSeconds(TARGET, now) % 60)
+const pad = (n: number) => String(n).padStart(2, '0')
+
+// 풀-블리드 시네마틱 히어로 사진 — 축제 야간 무대 (Ferrari 시그니처)
+const HERO_IMG = 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1920&q=80'
+---
+<section class="hero">
+  <!-- 풀-블리드 시네마틱 사진 -->
+  <div class="hero-bg" style={`background-image: url('${HERO_IMG}')`} aria-hidden="true"></div>
+
+  <!-- D-3 드래그 태그 -->
+  <div class="d-badge">
+    <div class="d-pill">D-{dDays}</div>
+    <svg class="d-string" id="d-string" viewBox="-60 -60 120 120" preserveAspectRatio="none">
+      <line id="d-line" x1="0" y1="0" x2="0" y2="48" stroke="rgba(150,150,150,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div class="d-tag" id="d-tag" role="button" tabindex="0" aria-label="축제까지 10월 10일 금요일">
+      <span class="tag-date">10/10</span>
+      <span class="tag-day">FRI</span>
+    </div>
+  </div>
+
+  <!-- 헤드라인이 사진 하단에 부유 -->
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="section-label" style="color: var(--rosso-corsa);">AUTUMN FEST 2026</span>
+      <h1>가을,<br>세 밤의 축제</h1>
+      <p class="dates">
+        <em>2026. 10. 10 — 10. 12</em>
+        <span class="loc">중앙공원 일대</span>
+      </p>
+
+      <!-- 라이브 카운트다운 -->
+      <div class="countdown" id="countdown" data-target={TARGET.toISOString()}>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-days">{dDays}</span>
+          <span class="countdown-label">DAYS</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-hours">{pad(dHours)}</span>
+          <span class="countdown-label">HOURS</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-mins">{pad(dMins)}</span>
+          <span class="countdown-label">MIN</span>
+        </div>
+        <span class="countdown-sep">:</span>
+        <div class="countdown-unit">
+          <span class="countdown-num" id="cd-secs">{pad(dSecs)}</span>
+          <span class="countdown-label">SEC</span>
+        </div>
+      </div>
+
+      <a href="#highlights" class="hero-cta">프로그램 보기</a>
+    </div>
+  </div>
+</section>
+
+<script>
+// ── 라이브 카운트다운 ──
+(function () {
+  var el = document.getElementById('countdown');
+  if (!el) return;
+  var target = new Date(el.getAttribute('data-target') || '').getTime();
+  if (!target) return;
+  var dE = document.getElementById('cd-days');
+  var hE = document.getElementById('cd-hours');
+  var mE = document.getElementById('cd-mins');
+  var sE = document.getElementById('cd-secs');
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+
+  function tick() {
+    var diff = target - Date.now();
+    if (diff <= 0) {
+      dE!.textContent = '0';
+      hE!.textContent = '00';
+      mE!.textContent = '00';
+      sE!.textContent = '00';
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    dE!.textContent = String(Math.floor(s / 86400));
+    hE!.textContent = pad(Math.floor((s % 86400) / 3600));
+    mE!.textContent = pad(Math.floor((s % 3600) / 60));
+    sE!.textContent = pad(s % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+// ── D-3 드래그 태그 ──
+(function () {
+  var tag = document.getElementById('d-tag');
+  var line = document.getElementById('d-line');
+  var svg = document.getElementById('d-string');
+  if (!tag || !line || !svg) return;
+
+  var L = 48;
+  var REST = { x: 0, y: L };
+  var cur = { x: REST.x, y: REST.y };
+  var dragging = false;
+  var rafId: number | null = null;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setPos(x: number, y: number) {
+    cur.x = x; cur.y = y;
+    tag!.style.left = x + 'px';
+    tag!.style.top = y + 'px';
+    line!.setAttribute('x2', String(x));
+    line!.setAttribute('y2', String(y));
+  }
+
+  function svgPoint(clientX: number, clientY: number) {
+    try {
+      var pt = (svg as any).createSVGPoint();
+      pt.x = clientX; pt.y = clientY;
+      var ctm = svg!.getScreenCTM();
+      if (!ctm) return { x: 0, y: 0 };
+      var p = pt.matrixTransform(ctm.inverse());
+      return { x: p.x, y: p.y };
+    } catch (_) {
+      var r = svg!.getBoundingClientRect();
+      return {
+        x: (clientX - r.left - r.width / 2) * (120 / r.width),
+        y: (clientY - r.top - r.height / 2) * (120 / r.height),
+      };
+    }
+  }
+
+  function clamp(x: number, y: number) {
+    var d = Math.hypot(x, y);
+    if (d > L) { var s = L / d; x = x * s; y = y * s; }
+    return { x: x, y: y };
+  }
+
+  tag!.addEventListener('pointerdown', function (e: PointerEvent) {
+    e.preventDefault();
+    dragging = true;
+    try { tag!.setPointerCapture(e.pointerId); } catch (_) {}
+    tag!.classList.add('dragging');
+    if (rafId) cancelAnimationFrame(rafId);
+  });
+
+  tag!.addEventListener('pointermove', function (e: PointerEvent) {
+    if (!dragging) return;
+    var p = svgPoint(e.clientX, e.clientY);
+    var c = clamp(p.x, p.y);
+    setPos(c.x, c.y);
+  });
+
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    tag!.classList.remove('dragging');
+    if (reduceMotion) { setPos(REST.x, REST.y); return; }
+    var start = { x: cur.x, y: cur.y };
+    var t0 = performance.now();
+    var DUR = 320;
+    function step(t: number) {
+      var k = Math.min(1, (t - t0) / DUR);
+      var e = 1 - Math.pow(1 - k, 3);
+      setPos(start.x + (REST.x - start.x) * e, start.y + (REST.y - start.y) * e);
+      if (k < 1) rafId = requestAnimationFrame(step);
+    }
+    rafId = requestAnimationFrame(step);
+  }
+
+  tag!.addEventListener('pointerup', endDrag);
+  tag!.addEventListener('pointercancel', endDrag);
+  tag!.addEventListener('lostpointercapture', endDrag);
+
+  setPos(REST.x, REST.y);
+})();
+</script>

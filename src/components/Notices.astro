@@ -1,0 +1,36 @@
+---
+import type { Notice } from '../lib/supabase'
+
+interface Props {
+  notices: Notice[]
+}
+const { notices } = Astro.props
+
+const fmtDate = (iso: string | null) => {
+  if (!iso) return ''
+  const d = new Date(iso)
+  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`
+}
+---
+
+<section class="band notices" id="notices">
+  <div class="band-inner">
+    <div class="band-head">
+      <h2>공지사항</h2>
+      <p>축제 관련 최신 소식과 안내를 확인하세요.</p>
+    </div>
+    <div class="notice-grid">
+      {notices.map((n) => (
+        <a href="#" class="notice-card">
+          {n.is_pinned && <span class="pin">PIN</span>}
+          <span class="notice-date">{fmtDate(n.published_at)}</span>
+          <h3>{n.title}</h3>
+          <p>{n.content}</p>
+        </a>
+      ))}
+      {notices.length === 0 && (
+        <div class="empty-state">등록된 공지사항이 없습니다.</div>
+      )}
+    </div>
+  </div>
+</section>

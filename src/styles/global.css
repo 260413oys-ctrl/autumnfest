@@ -1,0 +1,564 @@
+:root {
+  /* Ferrari — brand & accent (단일 액센트: Rosso Corsa, 드물게) */
+  --rosso-corsa: #da291c;
+  --rosso-corsa-active: #b01e0a;
+  --rosso-corsa-gradient: linear-gradient(180deg, #a00c01, #da291c 64%);
+  --on-primary: #ffffff;
+
+  /* surfaces — near-black canvas, 절대 순흑 금지 */
+  --canvas: #181818;
+  --canvas-elevated: #303030;
+  --canvas-light: #ffffff;
+  --surface-card: #303030;
+  --surface-soft-light: #f7f7f7;
+  --surface-strong-light: #ebebeb;
+
+  /* ink & text */
+  --ink: #ffffff;
+  --body: #969696;
+  --body-on-light: #181818;
+  --muted: #666666;
+  --muted-soft: #8f8f8f;
+
+  /* hairlines */
+  --hairline: #303030;
+  --hairline-on-light: #d2d2d2;
+  --hairline-soft: #ebebeb;
+
+  /* radius — sharp by default (Ferrari 시그니처) */
+  --r-none: 0px;
+  --r-sm: 4px;       /* form inputs only */
+  --r-full: 9999px;  /* badge pills only */
+
+  /* spacing — Ferrari 8px ladder */
+  --s-xxxs: 4px;
+  --s-xxs: 8px;
+  --s-xs: 16px;
+  --s-sm: 24px;
+  --s-md: 32px;
+  --s-lg: 48px;
+  --s-xl: 64px;
+  --s-xxl: 96px;
+  --s-super: 128px;
+
+  /* type */
+  --font: 'Noto Sans KR', 'Pretendard', -apple-system, system-ui, sans-serif;
+
+  /* atmospheric gradients */
+  --dark-gradient: linear-gradient(180deg, #3c3c3c, #030303 64%);
+  --hero-overlay: linear-gradient(180deg, rgba(24,24,24,0.2) 0%, rgba(24,24,24,0.55) 40%, rgba(24,24,24,0.92) 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  color: var(--body-on-light);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--rosso-corsa); color: #fff; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+/* ───── top nav (dark canvas) ───── */
+.site-nav {
+  background: var(--canvas);
+  color: var(--ink);
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid var(--hairline);
+}
+.nav-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px; padding: 0 var(--s-sm);
+}
+.wordmark {
+  display: flex; align-items: center; gap: var(--s-xxs);
+  font-weight: 700; font-size: 14px; line-height: 1.4;
+  letter-spacing: 1.4px; text-transform: uppercase;
+  color: var(--ink);
+}
+.wordmark .leaf-mark { width: 22px; height: 24px; flex: none; }
+.menu { display: flex; gap: var(--s-xs); list-style: none; }
+.menu a {
+  text-decoration: none; color: var(--ink);
+  font-size: 13px; font-weight: 600; line-height: 1.4;
+  letter-spacing: 0.65px; text-transform: uppercase;
+  transition: color .15s;
+}
+.menu a:hover { color: var(--rosso-corsa); }
+.nav-cta {
+  background: var(--rosso-corsa); color: var(--on-primary);
+  border: none; border-radius: var(--r-none);
+  height: 48px; padding: 0 32px;
+  font-family: var(--font); font-weight: 700; font-size: 14px;
+  letter-spacing: 1.4px; line-height: 1.0; text-transform: uppercase;
+  cursor: pointer; transition: background .15s;
+}
+.nav-cta:hover { background: var(--rosso-corsa-active); }
+
+/* ───── hero — full-bleed cinematic photograph ───── */
+.hero {
+  position: relative;
+  background: var(--canvas);
+  color: var(--ink);
+  min-height: 92vh;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  z-index: 0;
+}
+.hero-bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: var(--hero-overlay);
+}
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 1280px; margin: 0 auto;
+  width: 100%;
+  padding: var(--s-super) var(--s-sm) var(--s-xxl);
+}
+.hero-content { max-width: 640px; }
+.hero h1 {
+  font-weight: 500;
+  font-size: clamp(40px, 8vw, 80px);
+  line-height: 1.05; letter-spacing: -1.6px;
+  margin-bottom: var(--s-xs);
+}
+.hero .dates {
+  font-size: 14px; font-weight: 400; line-height: 1.5; letter-spacing: 0;
+  color: var(--body);
+  margin-bottom: var(--s-sm);
+}
+.hero .dates em { font-style: normal; color: var(--ink); font-weight: 500; }
+.hero .dates .loc { display: block; margin-top: 4px; }
+
+/* 라이브 카운트다운 */
+.countdown {
+  display: flex; gap: var(--s-xs);
+  margin-bottom: var(--s-sm);
+}
+.countdown-unit {
+  display: flex; flex-direction: column; gap: 2px;
+}
+.countdown-num {
+  font-weight: 500; font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.1; letter-spacing: -1.12px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.countdown-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 1.1px; line-height: 1.4;
+  color: var(--muted-soft);
+  text-transform: uppercase;
+}
+.countdown-sep {
+  font-weight: 500; font-size: clamp(32px, 5vw, 56px);
+  color: var(--muted); align-self: flex-start;
+  line-height: 1.1;
+}
+
+.hero-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--rosso-corsa); color: var(--on-primary);
+  border-radius: var(--r-none);
+  height: 48px; padding: 0 32px;
+  font-family: var(--font); font-weight: 700; font-size: 14px;
+  letter-spacing: 1.4px; line-height: 1.0; text-transform: uppercase;
+  text-decoration: none;
+  transition: background .15s;
+}
+.hero-cta:hover { background: var(--rosso-corsa-active); }
+
+/* D-3 드래그 태그 — 다크 카드, 샤프 코너 */
+.d-badge {
+  position: absolute;
+  top: var(--s-md); right: var(--s-sm);
+  z-index: 50;
+  width: 0; height: 0;
+}
+.d-pill {
+  position: absolute; top: 0; left: 0;
+  transform: translate(-50%, -50%);
+  background: var(--rosso-corsa); color: var(--on-primary);
+  font-weight: 700; font-size: 11px; letter-spacing: 1.1px; line-height: 1.4;
+  padding: 5px 12px; border-radius: var(--r-full);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.d-string {
+  position: absolute; top: 0; left: 0;
+  transform: translate(-50%, -50%);
+  width: 120px; height: 120px;
+  overflow: visible; pointer-events: none;
+}
+.d-tag {
+  position: absolute; top: 0; left: 0;
+  transform: translate(-50%, -50%);
+  width: 76px; height: 76px;
+  background: var(--canvas-elevated); color: var(--ink);
+  border-radius: var(--r-none);
+  border: 1px solid var(--hairline);
+  font-family: var(--font);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 2px;
+  cursor: grab; user-select: none; touch-action: none;
+  will-change: top, left;
+  transition: border-color .15s;
+}
+.d-tag:hover { border-color: var(--muted-soft); }
+.d-tag.dragging {
+  cursor: grabbing;
+  border-color: var(--body);
+  transition: none;
+}
+.d-tag .tag-date { font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: 0; }
+.d-tag .tag-day { font-size: 11px; font-weight: 600; letter-spacing: 1.1px; line-height: 1.4; color: var(--muted-soft); text-transform: uppercase; }
+.d-tag .tag-day::before {
+  content: ""; display: block; width: 18px; height: 1px;
+  background: var(--hairline); margin: 0 auto 5px;
+}
+
+/* ───── section 공통 ───── */
+.band {
+  padding: var(--s-xxl) var(--s-sm);
+}
+.band-inner {
+  max-width: 1280px; margin: 0 auto;
+}
+.band-head { margin-bottom: var(--s-lg); max-width: 720px; }
+.band-head h2 {
+  font-weight: 500;
+  font-size: clamp(28px, 4.5vw, 56px);
+  line-height: 1.1; letter-spacing: -1.12px;
+  margin-bottom: var(--s-xxs);
+}
+.band-head p {
+  font-size: 14px; font-weight: 400; line-height: 1.5; letter-spacing: 0;
+  color: var(--body);
+}
+
+/* 섹션 라벨 — caption-uppercase */
+.section-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 1.1px; line-height: 1.4;
+  color: var(--rosso-corsa);
+  text-transform: uppercase;
+  margin-bottom: var(--s-xxs);
+  display: block;
+}
+
+/* ───── highlights band (dark canvas) ───── */
+.highlights {
+  background: var(--canvas);
+  color: var(--ink);
+}
+.highlights .band-head h2 { color: var(--ink); }
+.highlights .band-head p { color: var(--body); }
+
+/* 필터 — 샤프 코너, 대문자 */
+.filter-bar {
+  display: flex; gap: var(--s-xxs); flex-wrap: wrap;
+  margin-bottom: var(--s-lg);
+}
+.filter-pill {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-none);
+  padding: 12px 20px;
+  font-family: var(--font); font-weight: 700; font-size: 14px;
+  letter-spacing: 1.4px; line-height: 1.0; text-transform: uppercase;
+  cursor: pointer; transition: border-color .15s, color .15s;
+}
+.filter-pill:hover { border-color: var(--muted-soft); }
+.filter-pill.active {
+  border-color: var(--rosso-corsa);
+  color: var(--rosso-corsa);
+}
+
+/* 카드 그리드 — 샤프 코너, 헤어라인, 사진 우선 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+}
+.card {
+  background: var(--canvas);
+  color: var(--ink);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  cursor: pointer;
+  transition: background .15s;
+}
+.card:hover { background: var(--canvas-elevated); }
+.card.hidden { display: none; }
+.card-img { aspect-ratio: 16 / 9; overflow: hidden; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; }
+.card-body { padding: var(--s-sm); display: flex; flex-direction: column; gap: var(--s-xxs); flex: 1; }
+.card .kicker {
+  font-size: 11px; font-weight: 600; line-height: 1.4; letter-spacing: 1.1px;
+  color: var(--rosso-corsa);
+  text-transform: uppercase;
+}
+.card h3 {
+  font-weight: 500; font-size: 26px; line-height: 1.2; letter-spacing: -0.36px;
+  color: var(--ink);
+}
+.card p {
+  font-size: 14px; font-weight: 400; line-height: 1.5; letter-spacing: 0;
+  color: var(--body);
+  flex: 1;
+}
+.card-foot {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s-xs);
+  margin-top: var(--s-xxs);
+  padding-top: var(--s-xxs);
+  border-top: 1px solid var(--hairline);
+}
+.card-foot .read {
+  font-size: 14px; font-weight: 700; line-height: 1.0; letter-spacing: 1.4px;
+  color: var(--ink); text-decoration: none;
+  text-transform: uppercase;
+  transition: color .15s;
+}
+.card-foot .read:hover { color: var(--rosso-corsa); }
+.card .click-count {
+  font-size: 12px; font-weight: 400; line-height: 1.4;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color .15s;
+}
+.card .click-count.bumped { color: var(--rosso-corsa); }
+
+/* 빈 상태 */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--s-xl);
+  color: var(--muted);
+  font-size: 14px;
+  background: var(--canvas);
+}
+
+/* ───── livery band — Rosso Corsa 액센트 밴드 ───── */
+.livery-band {
+  background: var(--rosso-corsa-gradient);
+  color: var(--ink);
+  padding: var(--s-xxl) var(--s-sm);
+}
+.livery-band-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s-sm);
+  flex-wrap: wrap;
+}
+.livery-band h2 {
+  font-weight: 500; font-size: clamp(24px, 3.5vw, 36px);
+  line-height: 1.2; letter-spacing: -0.36px;
+  color: var(--ink);
+}
+.livery-band p {
+  font-size: 14px; font-weight: 400; line-height: 1.5;
+  color: rgba(255,255,255,0.85);
+  margin-top: var(--s-xxs);
+}
+.livery-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ink); color: var(--canvas);
+  border-radius: var(--r-none);
+  height: 48px; padding: 0 32px;
+  font-family: var(--font); font-weight: 700; font-size: 14px;
+  letter-spacing: 1.4px; line-height: 1.0; text-transform: uppercase;
+  text-decoration: none;
+  transition: background .15s;
+  flex: none;
+}
+.livery-cta:hover { background: var(--canvas-elevated); }
+
+/* ───── notices band (light canvas, news strip) ───── */
+.notices {
+  background: var(--canvas-light);
+  color: var(--body-on-light);
+}
+.notices .band-head h2 { color: var(--body-on-light); }
+.notices .band-head p { color: var(--muted); }
+.notice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--hairline-on-light);
+  border: 1px solid var(--hairline-on-light);
+}
+.notice-card {
+  background: var(--canvas-light);
+  color: var(--body-on-light);
+  padding: var(--s-sm);
+  display: flex; flex-direction: column; gap: var(--s-xxs);
+  text-decoration: none;
+  transition: background .15s;
+}
+.notice-card:hover { background: var(--surface-soft-light); }
+.notice-card .pin {
+  display: inline-flex; align-items: center;
+  background: var(--rosso-corsa); color: var(--on-primary);
+  font-size: 11px; font-weight: 600; letter-spacing: 1.1px; line-height: 1.4;
+  padding: 4px 12px; border-radius: var(--r-full);
+  text-transform: uppercase;
+  width: fit-content;
+}
+.notice-card .notice-date {
+  font-size: 11px; font-weight: 600; color: var(--muted);
+  letter-spacing: 1.1px; text-transform: uppercase;
+}
+.notice-card h3 {
+  font-weight: 500; font-size: 18px; line-height: 1.2; letter-spacing: 0;
+  color: var(--body-on-light);
+}
+.notice-card p {
+  font-size: 13px; font-weight: 400; line-height: 1.5;
+  color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ───── faq band (light canvas) ───── */
+.faq-section {
+  background: var(--surface-soft-light);
+  color: var(--body-on-light);
+}
+.faq-section .band-head h2 { color: var(--body-on-light); }
+.faq-section .band-head p { color: var(--muted); }
+.faq-groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s-lg);
+}
+.faq-group h3 {
+  font-size: 11px; font-weight: 600; line-height: 1.4; letter-spacing: 1.1px;
+  color: var(--body-on-light);
+  margin-bottom: var(--s-xs);
+  padding-bottom: var(--s-xxs);
+  border-bottom: 1px solid var(--hairline-on-light);
+  text-transform: uppercase;
+}
+.faq-item {
+  border-bottom: 1px solid var(--hairline-on-light);
+}
+.faq-item:last-child { border-bottom: none; }
+.faq-q {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%;
+  background: none; border: none; cursor: pointer;
+  text-align: left;
+  padding: var(--s-xs) 0;
+  font-family: var(--font); font-size: 16px; font-weight: 500; line-height: 1.4;
+  letter-spacing: 0.08px;
+  color: var(--body-on-light);
+}
+.faq-q .chev {
+  flex: none; width: 20px; height: 20px;
+  transition: transform .2s;
+  color: var(--muted);
+}
+.faq-item.open .faq-q .chev { transform: rotate(180deg); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height .2s ease;
+}
+.faq-item.open .faq-a { max-height: 240px; }
+.faq-a p {
+  font-size: 14px; font-weight: 400; line-height: 1.5;
+  color: var(--muted);
+  padding: 0 0 var(--s-xs);
+}
+
+/* ───── footer — dark canvas, muted links ───── */
+.site-footer {
+  background: var(--canvas);
+  color: var(--body);
+  padding: var(--s-xl) var(--s-sm) var(--s-md);
+  border-top: 1px solid var(--hairline);
+}
+.footer-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1.2fr;
+  gap: var(--s-lg);
+}
+.footer-brand { display: flex; flex-direction: column; gap: var(--s-xs); }
+.footer-brand .wordmark { color: var(--ink); }
+.footer-brand p {
+  font-size: 13px; font-weight: 400; line-height: 1.5;
+  color: var(--body); max-width: 300px;
+}
+.footer-col h4 {
+  font-size: 11px; font-weight: 600; line-height: 1.4; letter-spacing: 1.1px;
+  color: var(--ink); margin-bottom: var(--s-xs);
+  text-transform: uppercase;
+}
+.footer-col a {
+  display: block; color: var(--body); text-decoration: none;
+  margin-bottom: var(--s-xxs);
+  font-size: 13px; font-weight: 400; line-height: 1.5;
+  transition: color .15s;
+}
+.footer-col a:hover { color: var(--ink); }
+.footer-bottom {
+  max-width: 1280px; margin: var(--s-lg) auto 0;
+  padding-top: var(--s-xs);
+  border-top: 1px solid var(--hairline);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-xxs);
+  font-size: 12px; font-weight: 400; line-height: 1.4;
+  color: var(--muted);
+}
+
+/* ───── focus / a11y ───── */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--rosso-corsa); outline-offset: 3px;
+}
+.hero-cta:focus-visible, .nav-cta:focus-visible, .livery-cta:focus-visible {
+  outline: 2px solid var(--ink); outline-offset: 3px;
+}
+
+/* ───── responsive ───── */
+@media (max-width: 1024px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .notice-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 880px) {
+  .hero { min-height: 80vh; }
+  .hero-inner { padding: var(--s-xxl) var(--s-xs) var(--s-xl); }
+  .band { padding: var(--s-xl) var(--s-xs); }
+  .menu { display: none; }
+  .faq-groups { grid-template-columns: 1fr; }
+  .livery-band-inner { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .card-grid { grid-template-columns: 1fr; }
+  .notice-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .nav-inner { padding: 0 var(--s-xxs); }
+  .hero { min-height: 70vh; }
+  .hero-inner { padding: var(--s-xl) var(--s-xxs) var(--s-lg); }
+  .band { padding: var(--s-lg) var(--s-xxs); }
+  .hero h1 { font-size: clamp(32px, 10vw, 48px); }
+  .countdown { gap: var(--s-xxs); }
+  .countdown-num { font-size: clamp(28px, 8vw, 36px); }
+  .d-badge { top: var(--s-xs); right: var(--s-xxs); }
+  .d-tag { width: 64px; height: 64px; }
+  .d-tag .tag-date { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>가을 축제 2026 — AutumnFest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* PlayStation — brand & accent */
+    --ps-blue: #0070d1;
+    --ps-blue-pressed: #0064b7;
+    --ps-blue-active: #004d8d;
+    --on-primary: #ffffff;
+    --commerce: #d53b00;
+    --commerce-pressed: #aa2f00;
+
+    /* surfaces */
+    --canvas-dark: #000000;
+    --surface-dark-elevated: #121314;
+    --surface-dark-card: #181818;
+    --canvas-light: #ffffff;
+    --surface-soft: #f3f3f3;
+    --surface-card: #f5f7fa;
+
+    /* ink & text */
+    --ink: #000000;
+    --body-light: rgba(0,0,0,0.6);
+    --mute-light: #6b6b6b;
+    --ash-light: #cccccc;
+    --on-dark: #ffffff;
+    --body-dark: rgba(255,255,255,0.7);
+    --mute-dark: rgba(229,229,229,0.55);
+    --ash-dark: rgba(229,229,229,0.2);
+
+    /* hairlines */
+    --hairline-light: #f3f3f3;
+    --hairline-dark: rgba(229,229,229,0.2);
+
+    /* links */
+    --link-light: #0064b7;
+    --link-dark: #53b1ff;
+
+    /* radius */
+    --r-sm: 4px;
+    --r-md: 8px;
+    --r-lg: 16px;
+    --r-full: 9999px;
+
+    /* spacing */
+    --s-xs: 8px;
+    --s-sm: 12px;
+    --s-md: 16px;
+    --s-lg: 24px;
+    --s-xl: 32px;
+    --s-xxl: 48px;
+    --s-section: 96px;
+
+    /* type */
+    --font: 'Noto Sans KR', 'Pretendard', system-ui, sans-serif;
+
+    /* imagery accent — festival key art only, never on chrome */
+    --maple: #B33A1A;
+    --maple-deep: #7A2A12;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--canvas-light);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--ps-blue); color: #fff; }
+  img { max-width: 100%; display: block; }
+
+  /* ───── primary nav (dark canvas) ───── */
+  .site-nav {
+    background: var(--canvas-dark);
+    color: var(--on-dark);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px; padding: 0 var(--s-lg);
+  }
+  .wordmark {
+    display: flex; align-items: center; gap: var(--s-sm);
+    font-weight: 500; font-size: 18px; line-height: 1.25; letter-spacing: 0.4px;
+    color: var(--on-dark);
+  }
+  .wordmark .leaf-mark { width: 22px; height: 24px; flex: none; }
+  .menu { display: flex; gap: var(--s-xl); list-style: none; }
+  .menu a {
+    text-decoration: none; color: var(--on-dark);
+    font-size: 18px; font-weight: 500; line-height: 1.25; letter-spacing: 0.4px;
+    transition: color .15s;
+  }
+  .menu a:hover { color: var(--link-dark); }
+  .nav-cta {
+    background: var(--ps-blue); color: var(--on-primary);
+    border: none; border-radius: var(--r-full);
+    height: 40px; padding: 0 22px;
+    font-family: var(--font); font-weight: 700; font-size: 14px;
+    letter-spacing: 0.324px; line-height: 1.25;
+    cursor: pointer; transition: background .15s;
+  }
+  .nav-cta:hover { background: var(--ps-blue-pressed); }
+
+  /* ───── hero band (dark canvas) ───── */
+  .hero {
+    position: relative;
+    background: var(--canvas-dark);
+    color: var(--on-dark);
+    padding: var(--s-section) var(--s-xxl);
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: var(--s-xxl);
+    align-items: center;
+    min-height: 420px;
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero h1 {
+    font-weight: 300;
+    font-size: clamp(36px, 5.4vw, 54px);
+    line-height: 1.25; letter-spacing: -0.1px;
+    margin-bottom: var(--s-lg);
+  }
+  .hero .dates {
+    font-size: 18px; font-weight: 400; line-height: 1.5; letter-spacing: 0.1px;
+    color: var(--body-dark);
+    margin-bottom: var(--s-xxl);
+  }
+  .hero .dates em { font-style: normal; color: var(--on-dark); font-weight: 500; }
+  .hero .dates .loc { display: block; margin-top: 4px; }
+  .hero-cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--ps-blue); color: var(--on-primary);
+    border-radius: var(--r-full);
+    height: 48px; padding: 0 28px;
+    font-family: var(--font); font-weight: 700; font-size: 18px;
+    letter-spacing: 0.45px; line-height: 1.25;
+    text-decoration: none;
+    transition: background .15s;
+  }
+  .hero-cta:hover { background: var(--ps-blue-pressed); }
+
+  /* 단풍잎 — 다크 캔버스 위의 히어로 키아트 (콘솔 렌더처럼) */
+  .hero-leaf {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-leaf svg { width: clamp(260px, 30vw, 420px); height: auto; }
+
+  /* D-3 카운트다운 — badge pill + hairline 선 + 드래그 가능한 다크 카드 태그 */
+  .d-badge {
+    position: absolute;
+    top: var(--s-xl); right: var(--s-xl);
+    z-index: 50;
+    width: 0; height: 0;
+  }
+  .d-pill {
+    position: absolute; top: 0; left: 0;
+    transform: translate(-50%, -50%);
+    background: var(--ps-blue); color: var(--on-primary);
+    font-weight: 700; font-size: 12px; letter-spacing: 0.6px; line-height: 1.5;
+    padding: 5px 12px; border-radius: var(--r-full);
+    white-space: nowrap;
+  }
+  .d-string {
+    position: absolute; top: 0; left: 0;
+    transform: translate(-50%, -50%);
+    width: 120px; height: 120px;
+    overflow: visible; pointer-events: none;
+  }
+  .d-tag {
+    position: absolute; top: 0; left: 0;
+    transform: translate(-50%, -50%);
+    width: 76px; height: 76px;
+    background: var(--surface-dark-card); color: var(--on-dark);
+    border-radius: var(--r-md);
+    border: 1px solid var(--hairline-dark);
+    font-family: var(--font);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 2px;
+    cursor: grab; user-select: none; touch-action: none;
+    will-change: top, left;
+    transition: box-shadow .15s, border-color .15s;
+  }
+  .d-tag:hover { border-color: rgba(229,229,229,0.4); }
+  .d-tag.dragging {
+    cursor: grabbing;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    border-color: rgba(229,229,229,0.35);
+    transition: none;
+  }
+  .d-tag .tag-date { font-size: 18px; font-weight: 600; line-height: 1; letter-spacing: 0; }
+  .d-tag .tag-day { font-size: 11px; font-weight: 500; letter-spacing: 1.2px; line-height: 1; color: var(--mute-dark); }
+  .d-tag .tag-day::before {
+    content: ""; display: block; width: 18px; height: 1px;
+    background: var(--hairline-dark); margin: 0 auto 5px;
+  }
+
+  /* ───── highlights band (light canvas) ───── */
+  .highlights {
+    background: var(--canvas-light);
+    color: var(--ink);
+    padding: var(--s-section) var(--s-xxl);
+  }
+  .highlights-inner { max-width: 1280px; margin: 0 auto; }
+  .highlights-head { margin-bottom: var(--s-xxl); max-width: 640px; }
+  .highlights-head h2 {
+    font-weight: 300;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.25; letter-spacing: 0.1px;
+    margin-bottom: var(--s-md);
+  }
+  .highlights-head p {
+    font-size: 18px; font-weight: 400; line-height: 1.5; letter-spacing: 0.1px;
+    color: var(--body-light);
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--s-lg);
+  }
+  .card {
+    background: var(--surface-card);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .card-img { aspect-ratio: 16 / 9; overflow: hidden; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; }
+  .card-body { padding: var(--s-lg); display: flex; flex-direction: column; gap: var(--s-sm); }
+  .card .kicker {
+    font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: 0.4px;
+    color: var(--mute-light);
+  }
+  .card h3 {
+    font-weight: 300; font-size: 22px; line-height: 1.25; letter-spacing: 0.1px;
+    color: var(--ink);
+  }
+  .card p {
+    font-size: 16px; font-weight: 400; line-height: 1.5; letter-spacing: 0;
+    color: var(--body-light);
+  }
+  .card .read {
+    margin-top: var(--s-xs);
+    font-size: 16px; font-weight: 500; line-height: 1.5; letter-spacing: 0;
+    color: var(--link-light); text-decoration: none;
+    transition: color .15s;
+  }
+  .card .read:hover { color: var(--ps-blue); }
+
+  .card-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--s-md);
+    margin-top: var(--s-xs);
+  }
+  .card-foot .read { margin-top: 0; }
+  .card .click-count {
+    font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: 0;
+    color: var(--mute-light);
+    white-space: nowrap;
+    transition: color .15s;
+  }
+  .card .click-count.bumped { color: var(--ps-blue); }
+
+  /* ───── footer band (PlayStation Blue) ───── */
+  .site-footer {
+    background: var(--ps-blue);
+    color: var(--on-primary);
+    padding: var(--s-xxl) var(--s-xxl) var(--s-xl);
+  }
+  .footer-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+    gap: var(--s-xxl);
+  }
+  .footer-brand { display: flex; flex-direction: column; gap: var(--s-md); }
+  .footer-brand .wordmark { color: var(--on-primary); font-size: 22px; font-weight: 500; }
+  .footer-brand p {
+    font-size: 14px; font-weight: 400; line-height: 1.5; letter-spacing: 0;
+    color: rgba(255,255,255,0.82); max-width: 280px;
+  }
+  .footer-col h4 {
+    font-size: 18px; font-weight: 600; line-height: 1; letter-spacing: 0;
+    color: var(--on-primary); margin-bottom: var(--s-md);
+  }
+  .footer-col a {
+    display: block; color: rgba(255,255,255,0.85); text-decoration: none;
+    margin-bottom: var(--s-sm);
+    font-size: 14px; font-weight: 400; line-height: 1.5; letter-spacing: 0;
+    transition: color .15s;
+  }
+  .footer-col a:hover { color: var(--on-primary); }
+  .footer-bottom {
+    max-width: 1280px; margin: var(--s-xxl) auto 0;
+    padding-top: var(--s-lg);
+    border-top: 1px solid rgba(255,255,255,0.25);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s-sm);
+    font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: 0;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* ───── focus / a11y ───── */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--link-dark); outline-offset: 3px;
+  }
+  .hero-cta:focus-visible, .nav-cta:focus-visible {
+    outline: 2px solid var(--on-primary); outline-offset: 3px;
+  }
+  .d-tag:focus-visible { outline: 2px solid var(--link-dark); outline-offset: 3px; }
+
+  /* ───── responsive ───── */
+  @media (max-width: 1024px) {
+    .card-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 880px) {
+    .hero-inner { grid-template-columns: 1fr; gap: var(--s-lg); min-height: auto; }
+    .hero { padding: var(--s-xxl) var(--s-lg); }
+    .highlights { padding: var(--s-xxl) var(--s-lg); }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: var(--s-xl); }
+    .menu { display: none; }
+  }
+  @media (max-width: 640px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: var(--s-xxl); }
+    .nav-inner { padding: 0 var(--s-md); }
+    .hero { padding: var(--s-xl) var(--s-md); }
+    .highlights { padding: var(--s-xl) var(--s-md); }
+    .hero h1 { font-size: clamp(30px, 9vw, 40px); }
+    .hero-leaf svg { width: clamp(200px, 60vw, 280px); }
+    .d-badge { top: var(--s-md); right: var(--s-md); }
+    .d-tag { width: 64px; height: 64px; }
+    .d-tag .tag-date { font-size: 15px; }
+    .d-tag .tag-day { font-size: 10px; letter-spacing: 1px; }
+    .d-tag .tag-day::before { width: 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- primary nav (dark canvas) -->
+  <header class="site-nav">
+    <nav class="nav-inner">
+      <div class="wordmark">
+        <svg class="leaf-mark" viewBox="0 0 120 130" aria-hidden="true">
+          <path d="M60 8 C66 18 78 24 90 26 C83 34 76 38 71 43 C81 49 95 56 99 64 C90 64 83 61 77 57 C80 67 82 79 78 90 C71 83 65 75 62 69 L60 95 L58 69 C55 75 49 83 42 90 C38 79 40 67 43 57 C37 61 30 64 21 64 C25 56 39 49 49 43 C44 38 37 34 30 26 C42 24 54 18 60 8 Z" fill="#B33A1A"/>
+        </svg>
+        AutumnFest
+      </div>
+      <ul class="menu">
+        <li><a href="#">프로그램</a></li>
+        <li><a href="#">공연</a></li>
+        <li><a href="#">오시는 길</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+      <button class="nav-cta">예매하기</button>
+    </nav>
+  </header>
+
+  <!-- hero band (dark canvas) -->
+  <section class="hero">
+    <!-- D-3 카운트다운: 배지 필 + hairline 선 + 드래그 가능한 다크 카드 태그 -->
+    <div class="d-badge">
+      <div class="d-pill">D-3</div>
+      <svg class="d-string" id="d-string" viewBox="-60 -60 120 120" preserveAspectRatio="none">
+        <line id="d-line" x1="0" y1="0" x2="0" y2="48" stroke="rgba(229,229,229,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="d-tag" id="d-tag" role="button" tabindex="0" aria-label="축제까지 10월 10일 금요일">
+        <span class="tag-date">10/10</span>
+        <span class="tag-day">FRI</span>
+      </div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-content">
+        <h1>가을,<br>세 밤의 축제</h1>
+        <p class="dates">
+          <em>2026. 10. 10 — 10. 12</em>
+          <span class="loc">중앙공원 일대</span>
+        </p>
+        <a href="#" class="hero-cta">예매하기</a>
+      </div>
+      <div class="hero-leaf" aria-hidden="true">
+        <svg viewBox="0 0 120 130">
+          <path d="M60 8 C66 18 78 24 90 26 C83 34 76 38 71 43 C81 49 95 56 99 64 C90 64 83 61 77 57 C80 67 82 79 78 90 C71 83 65 75 62 69 L60 95 L58 69 C55 75 49 83 42 90 C38 79 40 67 43 57 C37 61 30 64 21 64 C25 56 39 49 49 43 C44 38 37 34 30 26 C42 24 54 18 60 8 Z" fill="#B33A1A"/>
+          <path d="M60 95 L60 122" stroke="#1C1814" stroke-width="4" stroke-linecap="round"/>
+          <path d="M60 88 L60 20 M60 50 L40 30 M60 50 L80 30 M60 65 L35 52 M60 65 L85 52" stroke="#7A2A12" stroke-width="1" fill="none" opacity="0.55"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- highlights band (light canvas) -->
+  <section class="highlights">
+    <div class="highlights-inner">
+      <div class="highlights-head">
+        <h2>축제 하이라이트</h2>
+        <p>이번 축제를 그리는 세 개의 자리. 개막 무대, 미식, 그리고 손으로 만지는 시간.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card" data-slug="opening-live-stage">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80" alt="개막 공연 무대" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="kicker">개막 공연</span>
+            <h3>첫날 밤을 수놓는 라이브 무대</h3>
+            <p>인기 아티스트가 함께하는 개막 공연. 단풍 아래 펼쳐지는 첫째 날 밤의 라이브 무대입니다.</p>
+            <div class="card-foot">
+              <a href="#" class="read">자세히 보기</a>
+              <span class="click-count" data-slug="opening-live-stage">0회 클릭</span>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-slug="food-market">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="푸드 마켓" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="kicker">미식</span>
+            <h3>푸드 마켓</h3>
+            <p>전국 지역 특산물과 길거리 음식이 한자리에 모이는 축제 맛집.</p>
+            <div class="card-foot">
+              <a href="#" class="read">자세히 보기</a>
+              <span class="click-count" data-slug="food-market">0회 클릭</span>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-slug="experience-booths">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=900&q=80" alt="체험 부스" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="kicker">체험</span>
+            <h3>체험 부스</h3>
+            <p>가족과 함께 즐기는 전통 공예와 미술 체험. 아이들과 추억을 남겨보세요.</p>
+            <div class="card-foot">
+              <a href="#" class="read">자세히 보기</a>
+              <span class="click-count" data-slug="experience-booths">0회 클릭</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer band (PlayStation Blue) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="wordmark">
+          <svg class="leaf-mark" viewBox="0 0 120 130" aria-hidden="true">
+            <path d="M60 8 C66 18 78 24 90 26 C83 34 76 38 71 43 C81 49 95 56 99 64 C90 64 83 61 77 57 C80 67 82 79 78 90 C71 83 65 75 62 69 L60 95 L58 69 C55 75 49 83 42 90 C38 79 40 67 43 57 C37 61 30 64 21 64 C25 56 39 49 49 43 C44 38 37 34 30 26 C42 24 54 18 60 8 Z" fill="#ffffff"/>
+          </svg>
+          AutumnFest
+        </div>
+        <p>매년 가을 열리는 도심 속 문화 축제. 단풍 든 공원에서 여러분의 밤을 기다립니다.</p>
+      </div>
+      <div class="footer-col">
+        <h4>바로가기</h4>
+        <a href="#">프로그램</a>
+        <a href="#">공연</a>
+        <a href="#">오시는 길</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>고객지원</h4>
+        <a href="#">문의하기</a>
+        <a href="#">공지사항</a>
+        <a href="#">개인정보처리방침</a>
+        <a href="#">이용약관</a>
+      </div>
+      <div class="footer-col">
+        <h4>연락처</h4>
+        <a href="#">02-123-4567</a>
+        <a href="#">info@autumnfest.kr</a>
+        <a href="#">서울 중구 축제로 1</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AutumnFest</span>
+      <span>10. 10 — 10. 12  중앙공원 일대</span>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  var tag = document.getElementById('d-tag');
+  var line = document.getElementById('d-line');
+  var svg = document.getElementById('d-string');
+  if (!tag || !line || !svg) return;
+
+  var L = 48;                      // 끈 길이 (뷰박스 좌표 = 픽셀)
+  var REST = { x: 0, y: L };       // 중립 위치 (수직 아래)
+  var cur = { x: REST.x, y: REST.y };
+  var dragging = false;
+  var rafId = null;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setPos(x, y) {
+    cur.x = x; cur.y = y;
+    // 태그 중심을 앵커(필) + (x, y) 끝점에 맞춤
+    tag.style.left = x + 'px';
+    tag.style.top = y + 'px';
+    line.setAttribute('x2', x);
+    line.setAttribute('y2', y);
+  }
+
+  // 화면 좌표 → 뷰박스 좌표 변환
+  function svgPoint(clientX, clientY) {
+    try {
+      var pt = svg.createSVGPoint();
+      pt.x = clientX; pt.y = clientY;
+      var ctm = svg.getScreenCTM();
+      if (!ctm) return { x: 0, y: 0 };
+      var p = pt.matrixTransform(ctm.inverse());
+      return { x: p.x, y: p.y };
+    } catch (_) {
+      var r = svg.getBoundingClientRect();
+      return {
+        x: (clientX - r.left - r.width / 2) * (120 / r.width),
+        y: (clientY - r.top - r.height / 2) * (120 / r.height)
+      };
+    }
+  }
+
+  // 끈 길이 반경 내에서 모든 방향 허용
+  function clamp(x, y) {
+    var d = Math.hypot(x, y);
+    if (d > L) { var s = L / d; x = x * s; y = y * s; }
+    return { x: x, y: y };
+  }
+
+  tag.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    dragging = true;
+    try { tag.setPointerCapture(e.pointerId); } catch (_) {}
+    tag.classList.add('dragging');
+    if (rafId) cancelAnimationFrame(rafId);
+  });
+
+  tag.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var p = svgPoint(e.clientX, e.clientY);
+    var c = clamp(p.x, p.y);
+    setPos(c.x, c.y);
+  });
+
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    tag.classList.remove('dragging');
+    if (reduceMotion) { setPos(REST.x, REST.y); return; }
+    var start = { x: cur.x, y: cur.y };
+    var t0 = performance.now();
+    var DUR = 320;
+    function step(t) {
+      var k = Math.min(1, (t - t0) / DUR);
+      var e = 1 - Math.pow(1 - k, 3);
+      setPos(start.x + (REST.x - start.x) * e, start.y + (REST.y - start.y) * e);
+      if (k < 1) rafId = requestAnimationFrame(step);
+    }
+    rafId = requestAnimationFrame(step);
+  }
+
+  tag.addEventListener('pointerup', endDrag);
+  tag.addEventListener('pointercancel', endDrag);
+  tag.addEventListener('lostpointercapture', endDrag);
+
+  setPos(REST.x, REST.y);
+})();
+</script>
+
+<!-- Supabase 클라이언트 (publishable key — 브라우저 안전) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  var SUPABASE_URL = 'https://axrlcntjzzqenawzbjct.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable__veLAnO-GJCRGWwjWgSuNg_nsVYvVm-';
+  if (!window.supabase) { console.warn('[supabase] CDN 미로딩 — 클릭 추적 비활성'); return; }
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  function fmt(n) { return n.toLocaleString('ko-KR') + '회 클릭'; }
+
+  function setCount(slug, n) {
+    document.querySelectorAll('.click-count[data-slug="' + slug + '"]').forEach(function (el) {
+      el.textContent = fmt(n);
+    });
+  }
+
+  function bump(slug) {
+    document.querySelectorAll('.click-count[data-slug="' + slug + '"]').forEach(function (el) {
+      var m = el.textContent.match(/\d[\d,]*/);
+      var cur = m ? parseInt(m[0].replace(/,/g, ''), 10) : 0;
+      el.textContent = fmt(cur + 1);
+      el.classList.add('bumped');
+      setTimeout(function () { el.classList.remove('bumped'); }, 600);
+    });
+  }
+
+  // 초기 카운트 로드 (program_click_stats 뷰에서 모든 프로그램 집계)
+  sb.from('program_click_stats').select('slug, click_count')
+    .then(function (res) {
+      if (res.error) { console.warn('[supabase] 카운트 로드 실패:', res.error.message); return; }
+      (res.data || []).forEach(function (row) {
+        if (row.slug) setCount(row.slug, row.click_count || 0);
+      });
+    });
+
+  // 카드 클릭 → 기록 + 낙관적 증가
+  document.querySelectorAll('.card[data-slug]').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var slug = card.getAttribute('data-slug');
+      if (!slug) return;
+      bump(slug);
+      sb.rpc('record_program_click', { p_slug: slug })
+        .then(function (res) {
+          if (res.error) console.warn('[supabase] 클릭 기록 실패:', res.error.message);
+        });
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

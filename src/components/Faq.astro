@@ -1,0 +1,61 @@
+---
+import type { Faq } from '../lib/supabase'
+
+interface Props {
+  faqs: Faq[]
+}
+const { faqs } = Astro.props
+
+// 카테고리별 그룹핑
+const groups = faqs.reduce<Record<string, typeof faqs>>((acc, f) => {
+  ;(acc[f.category] = acc[f.category] || []).push(f)
+  return acc
+}, {})
+---
+
+<section class="band faq-section" id="faq">
+  <div class="band-inner">
+    <div class="band-head">
+      <h2>자주 묻는 질문</h2>
+      <p>축제 이용에 궁금한 점을 미리 확인하세요.</p>
+    </div>
+    <div class="faq-groups">
+      {Object.entries(groups).map(([cat, items]) => (
+        <div class="faq-group">
+          <h3>{cat}</h3>
+          {items.map((f) => (
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">
+                <span>{f.question}</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              <div class="faq-a"><p>{f.answer}</p></div>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+// ── FAQ 아코디언 ──
+document.querySelectorAll<HTMLElement>('.faq-item').forEach(item => {
+  var btn = item.querySelector<HTMLElement>('.faq-q')
+  if (!btn) return
+  btn.addEventListener('click', () => {
+    var isOpen = item.classList.contains('open')
+    // 단일 그룹 내에서만 단일 펼침 (다른 그룹은 독립)
+    item.parentElement?.querySelectorAll('.faq-item.open').forEach(other => {
+      if (other !== item) {
+        other.classList.remove('open')
+        other.querySelector('.faq-q')?.setAttribute('aria-expanded', 'false')
+      }
+    })
+    item.classList.toggle('open')
+    btn.setAttribute('aria-expanded', String(!isOpen))
+  })
+})
+</script>

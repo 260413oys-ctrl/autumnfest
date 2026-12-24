@@ -1,0 +1,39 @@
+---
+import '../styles/global.css'
+import Nav from '../components/Nav.astro'
+import Hero from '../components/Hero.astro'
+import Highlights from '../components/Highlights.astro'
+import LiveryBand from '../components/LiveryBand.astro'
+import Notices from '../components/Notices.astro'
+import Faq from '../components/Faq.astro'
+import Footer from '../components/Footer.astro'
+import { getPrograms, getNotices, getFaqs } from '../lib/supabase'
+
+// 빌드 타임에 Supabase에서 데이터 fetch (3개 병렬)
+const [programs, notices, faqs] = await Promise.all([
+  getPrograms(),
+  getNotices(),
+  getFaqs(),
+])
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>가을 축제 2026 — AutumnFest</title>
+  <meta name="description" content="2026년 10월 10일부터 12일까지 중앙공원 일대에서 열리는 가을 축제. 라이브 공연, 푸드 마켓, 체험 부스." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <Nav />
+  <Hero />
+  <Highlights programs={programs} />
+  <LiveryBand />
+  <Notices notices={notices} />
+  <Faq faqs={faqs} />
+  <Footer />
+</body>
+</html>
