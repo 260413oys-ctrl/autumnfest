@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import { adminSupabase } from '../lib/supabase.js'
-import { asyncHandler, checkSupabase } from '../lib/errors.js'
+import { asyncHandler, checkSupabase, ApiError } from '../lib/errors.js'
 
 const router = Router()
 
@@ -25,23 +25,27 @@ router.post(
       return res.status(400).json({ error: '올바른 이메일 형식이 아닙니다.' })
     }
 
-    const data = checkSupabase(
-      await adminSupabase
-        .from('contacts')
-        .insert({
-          name,
-          email,
-          phone: phone ?? '',
-          subject,
-          message,
-          user_id: user_id ?? null,
-          status: 'new',
-        })
-        .select()
-        .single(),
-      '문의 등록 실패',
-    )
-    res.status(201).json({ data })
+    // anon 키 모드: INSERT 후 SELECT는 anon에게 허용되지 않을 수 있으므로
+    // returning 없이 insert만 수행 (RLS contacts_insert_public 정책으로 통과)
+    const insertResult = await adminSupabase
+      .from('contacts')
+      .insert({
+        name,
+        email,
+        phone: phone ?? '',
+        subject,
+        message,
+        user_id: user_id ?? null,
+        status: 'new',
+      })
+    if (insertResult.error) {
+      throw new ApiError(502, '문의 등록 실패', {
+        supabaseCode: insertResult.error.code,
+        supabaseMessage: insertResult.error.message,
+      })
+    }
+    // 성공 응답 (데이터 반환 없이 상태만)
+    res.status(201).json({ ok: true, message: '문의가 등록되었습니다.' })
   }),
 )
 
