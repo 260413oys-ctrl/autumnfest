@@ -55,9 +55,9 @@ const categories = [
 <script type="application/json" id="programs-data" set:html={JSON.stringify(programs.map(p => ({ slug: p.slug, category: p.category })))}></script>
 
 <script>
-import { recordProgramClick, getProgramClickStats } from '../lib/supabase'
+// API 베이스 URL (빌드 타임 환경변수 → 클라이언트로)
+const API_BASE = import.meta.env.PUBLIC_API_BASE_URL || ''
 
-// ── 클릭수 초기 로드 ──
 function fmt(n: number) { return n.toLocaleString('ko-KR') + '회 클릭' }
 function setCount(slug: string, n: number) {
   document.querySelectorAll<HTMLElement>('.click-count[data-slug="' + slug + '"]').forEach(el => {
@@ -74,17 +74,58 @@ function bump(slug: string) {
   })
 }
 
-getProgramClickStats().then(stats => {
-  stats.forEach(row => { if (row.slug) setCount(row.slug, row.click_count || 0) })
-}).catch(err => console.warn('[clicks] 로드 실패:', err.message))
+// 클릭수 로드 — 백엔드 API 우선, 폴백으로 Supabase 직접 호출
+async function loadClickStats() {
+  try {
+    if (API_BASE) {
+      const res = await fetch(`${API_BASE}/api/clicks/stats`)
+      if (!res.ok) throw new Error('API 응답 오류')
+      const json = await res.json()
+      json.data.forEach((row: any) => { if (row.slug) setCount(row.slug, row.click_count || 0) })
+      return
+    }
+  } catch (err) {
+    console.warn('[clicks] 백엔드 API 실패, Supabase 폴백:', (err as Error).message)
+  }
+  // 폴백: Supabase 직접 호출
+  try {
+    const stats = await getProgramClickStats()
+    stats.forEach(row => { if (row.slug) setCount(row.slug, row.click_count || 0) })
+  } catch (err) {
+    console.warn('[clicks] 로드 실패:', (err as Error).message)
+  }
+}
+
+// 카드 클릭 추적 — 백엔드 API 우선, 폴백으로 Supabase RPC
+async function trackClick(slug: string) {
+  bump(slug)
+  try {
+    if (API_BASE) {
+      await fetch(`${API_BASE}/api/clicks`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug }),
+      })
+      return
+    }
+  } catch (err) {
+    console.warn('[click] 백엔드 API 실패, Supabase 폴백:', (err as Error).message)
+  }
+  try {
+    await recordProgramClick(slug)
+  } catch (err) {
+    console.warn('[click] 기록 실패:', (err as Error).message)
+  }
+}
+
+loadClickStats()
 
 // ── 카드 클릭 추적 ──
 document.querySelectorAll<HTMLElement>('.card[data-slug]').forEach(card => {
   card.addEventListener('click', () => {
     var slug = card.getAttribute('data-slug')
     if (!slug) return
-    bump(slug)
-    recordProgramClick(slug).catch(err => console.warn('[click] 기록 실패:', err.message))
+    trackClick(slug)
   })
 })
 
