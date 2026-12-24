@@ -16,22 +16,22 @@ const categories = [
 
 <section class="band highlights" id="highlights">
   <div class="band-inner">
-    <div class="band-head">
+    <div class="band-head" data-aos="fade-up">
       <h2>축제 하이라이트</h2>
       <p>이번 축제를 그리는 프로그램들. 카테고리별로 살펴보세요.</p>
     </div>
 
     <!-- 필터 필 -->
-    <div class="filter-bar" id="filter-bar">
+    <div class="filter-bar" id="filter-bar" data-aos="fade-up" data-aos-delay="100">
       {categories.map((c, i) => (
         <button class={`filter-pill${i === 0 ? ' active' : ''}`} data-filter={c.key}>{c.label}</button>
       ))}
     </div>
 
-    <!-- 카드 그리드 (데이터 기반) -->
+    <!-- 카드 그리드 (데이터 기반) — 순차 떠오름 -->
     <div class="card-grid" id="card-grid">
-      {programs.map((p) => (
-        <article class="card" data-slug={p.slug} data-category={p.category}>
+      {programs.map((p, i) => (
+        <article class="card" data-slug={p.slug} data-category={p.category} data-aos="fade-up" data-aos-delay={String(i * 80)}>
           <div class="card-img">
             {p.image_url && <img src={p.image_url} alt={p.title} loading="lazy" />}
           </div>

@@ -15,13 +15,13 @@ const groups = faqs.reduce<Record<string, typeof faqs>>((acc, f) => {
 
 <section class="band faq-section" id="faq">
   <div class="band-inner">
-    <div class="band-head">
+    <div class="band-head" data-aos="fade-up">
       <h2>자주 묻는 질문</h2>
       <p>축제 이용에 궁금한 점을 미리 확인하세요.</p>
     </div>
     <div class="faq-groups">
-      {Object.entries(groups).map(([cat, items]) => (
-        <div class="faq-group">
+      {Object.entries(groups).map(([cat, items], i) => (
+        <div class="faq-group" data-aos="fade-up" data-aos-delay={String(i * 100)}>
           <h3>{cat}</h3>
           {items.map((f) => (
             <div class="faq-item">

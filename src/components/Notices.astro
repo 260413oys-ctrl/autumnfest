@@ -15,13 +15,13 @@ const fmtDate = (iso: string | null) => {
 
 <section class="band notices" id="notices">
   <div class="band-inner">
-    <div class="band-head">
+    <div class="band-head" data-aos="fade-up">
       <h2>공지사항</h2>
       <p>축제 관련 최신 소식과 안내를 확인하세요.</p>
     </div>
     <div class="notice-grid">
-      {notices.map((n) => (
-        <a href="#" class="notice-card">
+      {notices.map((n, i) => (
+        <a href="#" class="notice-card" data-aos="fade-up" data-aos-delay={String(i * 80)}>
           {n.is_pinned && <span class="pin">PIN</span>}
           <span class="notice-date">{fmtDate(n.published_at)}</span>
           <h3>{n.title}</h3>
